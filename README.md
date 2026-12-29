@@ -219,6 +219,3 @@ Seed items: *Apple iPhone 15 Pro*, *Sony WH-1000XM5 Wireless Headphones*, *Brevi
 - Add matrix factorization (SVD/ALS) or neural embeddings (Sentence-BERT).
 - Persist product catalog and user interactions in SQLite or PostgreSQL.
 
----
-
-.  - Wrote 14 automated Pytest unit and integration tests covering preprocessing, filtering, cold-start handling, hybrid fallback, and ranking metric correctness.
