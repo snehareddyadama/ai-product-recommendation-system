@@ -232,11 +232,4 @@ When capturing screenshots for GitHub or your portfolio, include:
 
 ---
 
-## 📄 Truthful Resume Bullet Points
-
-- **AI-Powered Product Recommendation System | Python, Pandas, Scikit-learn, Streamlit, Plotly, Pytest**
-  - Built an end-to-end e-commerce recommendation system combining TF-IDF (unigrams/bigrams) content-based filtering, item-based collaborative filtering, and a configurable hybrid recommender across 115 sample products and 511 synthetic user-item interactions.
-  - Implemented data validation, deduplication, median imputation, self-exclusion guarantees, cold-start fallbacks for unrated items and new users, and keyword-based recommendation explanations.
-  - Evaluated models using Category Precision@5 (`83.3%`), Category Hit Rate@5 (`99.1%`), Catalog Coverage (`100%`), and offline ranking metrics (`Precision@K`, `Recall@K`, `NDCG@K`, `MRR@K`) on an 80/20 train/test split.
-  - Developed an interactive multi-view Streamlit application with search, category/price/rating filters, sorting, Plotly EDA charts, simulated user personalization, and live model comparison.
-  - Wrote 14 automated Pytest unit and integration tests covering preprocessing, filtering, cold-start handling, hybrid fallback, and ranking metric correctness.
+.  - Wrote 14 automated Pytest unit and integration tests covering preprocessing, filtering, cold-start handling, hybrid fallback, and ranking metric correctness.
