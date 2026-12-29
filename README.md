@@ -205,17 +205,6 @@ Seed items: *Apple iPhone 15 Pro*, *Sony WH-1000XM5 Wireless Headphones*, *Brevi
 
 ---
 
-## 🖥️ Streamlit UI Views & Screenshots Guide
-
-When capturing screenshots for GitHub or your portfolio, include:
-1. **Storefront & Recommender:** Base product hero card, Top-N recommendation cards with match badges, match explanations, and sidebar filters.
-2. **Cold-Start Fallback:** Selecting product `#114` or `#115` with the Hybrid model active to show the `❄️ Cold-Start Fallback` badge.
-3. **User Personalization (CF & Hybrid):** A returning persona (e.g., User `#1`) alongside the cold-start user (`User #999`).
-4. **Catalog Analytics & EDA:** Plotly donut chart, category price box plot, price vs. rating scatter plot, and rating histogram.
-5. **Model Comparison & Evaluation:** Live comparison table and grouped Plotly bar chart.
-
----
-
 ## ⚠️ Limitations & Future Scope
 
 ### Limitations
