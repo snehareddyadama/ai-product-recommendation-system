@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertly</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <!-- HEADER -->
+    <header id="header">
+      <div class="header-left">
+        <img src="icons/icon48.png" alt="Convertly" class="logo-icon">
+        <h1 class="logo-text">Convertly</h1>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-view="home" aria-label="Home">
+          <span class="nav-icon">🏠</span> Home
+        </button>
+        <button class="nav-tab" data-view="history" aria-label="History">
+          <span class="nav-icon">📋</span> History
+        </button>
+      </nav>
+    </header>
+
+    <!-- HOME VIEW -->
+    <section id="home-view" class="view active">
+      <p class="view-subtitle">Choose a conversion type</p>
+      <div class="converter-grid">
+        <div class="converter-card" data-type="pdf-to-word" tabindex="0" role="button" aria-label="PDF to Word">
+          <div class="card-icon">📄</div>
+          <h3 class="card-title">PDF to Word</h3>
+          <p class="card-desc">Convert PDF to editable .docx</p>
+        </div>
+        <div class="converter-card" data-type="pdf-to-excel" tabindex="0" role="button" aria-label="PDF to Excel">
+          <div class="card-icon">📊</div>
+          <h3 class="card-title">PDF to Excel</h3>
+          <p class="card-desc">Extract tables to .xlsx</p>
+        </div>
+        <div class="converter-card" data-type="pptx-to-pdf" tabindex="0" role="button" aria-label="PowerPoint to PDF">
+          <div class="card-icon">📑</div>
+          <h3 class="card-title">PPTX to PDF</h3>
+          <p class="card-desc">PowerPoint slides to PDF</p>
+        </div>
+        <div class="converter-card" data-type="image-to-pdf" tabindex="0" role="button" aria-label="Images to PDF">
+          <div class="card-icon">🖼️</div>
+          <h3 class="card-title">Images to PDF</h3>
+          <p class="card-desc">JPG, PNG, WebP → PDF</p>
+        </div>
+        <div class="converter-card" data-type="pdf-to-image" tabindex="0" role="button" aria-label="PDF to Images">
+          <div class="card-icon">📸</div>
+          <h3 class="card-title">PDF to Images</h3>
+          <p class="card-desc">PDF pages → JPG or PNG</p>
+        </div>
+        <div class="converter-card" data-type="image-convert" tabindex="0" role="button" aria-label="Image Converter">
+          <div class="card-icon">🔄</div>
+          <h3 class="card-title">Image Converter</h3>
+          <p class="card-desc">JPG ↔ PNG ↔ WebP</p>
+        </div>
+      </div>
+      <p class="privacy-note">🔒 All conversions happen locally. Your files never leave your browser.</p>
+    </section>
+
+    <!-- CONVERTER VIEW -->
+    <section id="converter-view" class="view">
+      <button id="back-btn" class="back-button" aria-label="Back to home">
+        <span>←</span> Back
+      </button>
+      <h2 id="converter-title"></h2>
+      <p id="converter-description" class="converter-desc"></p>
+      <div id="limitations-notice" class="notice warning" style="display:none">
+        <span class="notice-icon">⚠️</span>
+        <span id="limitations-text"></span>
+      </div>
+
+      <!-- Upload Zone -->
+      <div id="upload-zone" class="upload-zone" role="button" tabindex="0" aria-label="Upload files">
+        <div class="upload-icon-large">📁</div>
+        <p class="upload-text">Drag &amp; drop files here</p>
+        <p class="upload-divider">— or —</p>
+        <button id="browse-btn" class="btn btn-primary" type="button">Browse Files</button>
+        <input type="file" id="file-input" hidden aria-hidden="true">
+        <p id="file-type-hint" class="upload-hint"></p>
+      </div>
+
+      <!-- Selected Files -->
+      <div id="selected-files-section" class="selected-files-section" style="display:none">
+        <div class="section-header">
+          <h3>Selected Files</h3>
+          <button id="clear-files-btn" class="btn btn-text" type="button">Clear</button>
+        </div>
+        <ul id="selected-files-list" class="file-list"></ul>
+      </div>
+
+      <!-- Options Panel -->
+      <div id="options-panel" class="options-panel" style="display:none"></div>
+
+      <!-- Action Buttons -->
+      <div id="action-buttons" class="action-buttons" style="display:none">
+        <button id="convert-btn" class="btn btn-primary btn-large" type="button">
+          <span class="btn-icon">⚡</span> Convert
+        </button>
+        <button id="cancel-btn" class="btn btn-secondary" type="button" style="display:none">Cancel</button>
+      </div>
+
+      <!-- Progress -->
+      <div id="progress-section" class="progress-section" style="display:none">
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill" style="width:0%"></div>
+        </div>
+        <div class="progress-info">
+          <span id="progress-text" class="progress-percent">0%</span>
+          <span id="progress-status" class="progress-status">Preparing...</span>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="results-section" class="results-section" style="display:none">
+        <div class="section-header">
+          <h3>✅ Conversion Complete</h3>
+        </div>
+        <div id="results-list" class="results-list"></div>
+        <div id="warnings-container" class="warnings-container" style="display:none"></div>
+        <button id="download-all-btn" class="btn btn-primary btn-large" type="button" style="display:none">
+          <span class="btn-icon">💾</span> Download All
+        </button>
+        <button id="convert-another-btn" class="btn btn-secondary" type="button">Convert Another</button>
+      </div>
+
+      <!-- Error -->
+      <div id="error-section" class="error-section" style="display:none">
+        <div class="error-content">
+          <span class="error-icon">❌</span>
+          <p id="error-message"></p>
+        </div>
+        <button id="retry-btn" class="btn btn-secondary" type="button">Try Again</button>
+      </div>
+    </section>
+
+    <!-- HISTORY VIEW -->
+    <section id="history-view" class="view">
+      <div class="section-header">
+        <h2>Conversion History</h2>
+        <button id="clear-history-btn" class="btn btn-text" type="button">Clear All</button>
+      </div>
+      <div id="history-list" class="history-list">
+        <div class="empty-state" id="history-empty">
+          <span class="empty-icon">📭</span>
+          <p>No conversions yet</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Libraries (bundled locally) -->
+  <script src="libs/jszip.min.js"></script>
+  <script src="libs/pdf.min.js"></script>
+  <script src="libs/pdf.worker.min.js"></script>
+  <script src="libs/pdf-lib.min.js"></script>
+  <script src="libs/xlsx.mini.min.js"></script>
+  <script src="libs/FileSaver.min.js"></script>
+
+  <!-- Converter Modules -->
+  <script src="converters/utils.js"></script>
+  <script src="converters/pdf-to-word.js"></script>
+  <script src="converters/pdf-to-excel.js"></script>
+  <script src="converters/pptx-to-pdf.js"></script>
+  <script src="converters/image-to-pdf.js"></script>
+  <script src="converters/pdf-to-image.js"></script>
+  <script src="converters/image-converter.js"></script>
+
+  <!-- Main Controller -->
+  <script src="popup.js"></script>
+</body>
+</html>

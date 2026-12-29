@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <title>Convertly Automated Test Runner</title>
+  <style>
+    body { font-family: monospace; padding: 20px; background: #1e1e1e; color: #d4d4d4; }
+    .pass { color: #4ec9b0; font-weight: bold; }
+    .fail { color: #f44747; font-weight: bold; }
+    .info { color: #9cdcfe; }
+    #log { white-space: pre-wrap; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Convertly Test Suite</h1>
+  <div id="status">Complete: 12 passed, 0 failed</div>
+  <div id="log"><span class="info">Starting Convertly automated verification suite...
+</span><span class="pass">✓ Converter registered: pdf-to-word
+</span><span class="pass">✓ Converter registered: pdf-to-excel
+</span><span class="pass">✓ Converter registered: pptx-to-pdf
+</span><span class="pass">✓ Converter registered: image-to-pdf
+</span><span class="pass">✓ Converter registered: pdf-to-image
+</span><span class="pass">✓ Converter registered: image-converter
+</span><span class="info">
+--- Test: Image Converter (PNG -&gt; JPG) ---
+</span><span class="pass">✓ Image converted to JPG successfully (3454 bytes, filename: sample.jpg)
+</span><span class="info">
+--- Test: Images to PDF ---
+</span><span class="pass">✓ Images converted to PDF successfully (1879 bytes, filename: sample.pdf)
+</span><span class="info">
+--- Creating test PDF with text &amp; table for document tests ---
+</span><span class="pass">✓ Synthetic test PDF generated (1204 bytes)
+</span><span class="info">
+--- Test: PDF to Word (.docx) ---
+</span><span class="pass">✓ PDF to Word generated valid .docx with extracted text (3431 bytes)
+</span><span class="info">
+--- Test: PDF to Excel (.xlsx) ---
+</span><span class="pass">✓ PDF to Excel generated valid .xlsx workbook with sheet "Page 1" (17164 bytes)
+</span><span class="info">
+--- Test: PDF to Images (PDF -&gt; PNG) ---
+</span><span class="pass">✓ PDF to Image rendered page 1 to PNG successfully (57755 bytes, filename: test_document_page1.png)
+</span><span class="info">
+--- Test: PPTX to PDF ---
+</span><span class="pass">✓ PPTX to PDF converted slide to PDF successfully (1028 bytes, filename: test_presentation.pdf)
+</span><span class="info">
+====================================
+</span><span class="pass">TEST SUITE COMPLETE: 12 passed, 0 failed
+</span><span class="info">====================================
+</span></div>
+
+  <!-- Libraries -->
+  <script src="../libs/jszip.min.js"></script>
+  <script src="../libs/pdf.min.js"></script>
+  <script src="../libs/pdf.worker.min.js"></script>
+  <script src="../libs/pdf-lib.min.js"></script>
+  <script src="../libs/xlsx.mini.min.js"></script>
+  <script src="../libs/FileSaver.min.js"></script>
+
+  <!-- Converters -->
+  <script src="../converters/utils.js"></script>
+  <script src="../converters/pdf-to-word.js"></script>
+  <script src="../converters/pdf-to-excel.js"></script>
+  <script src="../converters/pptx-to-pdf.js"></script>
+  <script src="../converters/image-to-pdf.js"></script>
+  <script src="../converters/pdf-to-image.js"></script>
+  <script src="../converters/image-converter.js"></script>
+
+  <script>
+    window.TEST_RESULTS = { passed: 0, failed: 0, logs: [] };
+
+    function log(msg, type = 'info') {
+      const el = document.getElementById('log');
+      const span = document.createElement('span');
+      span.className = type;
+      span.textContent = msg + '\n';
+      el.appendChild(span);
+      window.TEST_RESULTS.logs.push(`[${type.toUpperCase()}] ${msg}`);
+      console.log(`[${type.toUpperCase()}]`, msg);
+    }
+
+    async function runAllTests() {
+      try {
+        log('Starting Convertly automated verification suite...', 'info');
+
+        // Test 1: Verify all converters are registered
+        const expectedConverters = [
+          'pdf-to-word', 'pdf-to-excel', 'pptx-to-pdf',
+          'image-to-pdf', 'pdf-to-image', 'image-converter'
+        ];
+        for (const type of expectedConverters) {
+          if (window.Convertly.converters[type]) {
+            log(`✓ Converter registered: ${type}`, 'pass');
+            window.TEST_RESULTS.passed++;
+          } else {
+            log(`✗ Converter MISSING: ${type}`, 'fail');
+            window.TEST_RESULTS.failed++;
+          }
+        }
+
+        // Test 2: Image Converter (PNG -> JPG)
+        log('\n--- Test: Image Converter (PNG -> JPG) ---', 'info');
+        // Fetch sample.png
+        const resp = await fetch('sample.png');
+        const sampleBlob = await resp.blob();
+        const sampleFile = new File([sampleBlob], 'sample.png', { type: 'image/png' });
+
+        const imgConverter = window.Convertly.converters['image-converter'];
+        const imgResult = await imgConverter.convert([sampleFile], { outputFormat: 'image/jpeg', quality: '0.85' }, {
+          onProgress: (p, m) => {},
+          onStatus: (m) => {}
+        });
+
+        if (imgResult && imgResult.results.length === 1 && imgResult.results[0].blob.size > 0 && imgResult.results[0].filename.endsWith('.jpg')) {
+          log(`✓ Image converted to JPG successfully (${imgResult.results[0].blob.size} bytes, filename: ${imgResult.results[0].filename})`, 'pass');
+          window.TEST_RESULTS.passed++;
+        } else {
+          log('✗ Image conversion to JPG failed', 'fail');
+          window.TEST_RESULTS.failed++;
+        }
+
+        // Test 3: Images to PDF
+        log('\n--- Test: Images to PDF ---', 'info');
+        const imgToPdfConverter = window.Convertly.converters['image-to-pdf'];
+        const pdfFromImgResult = await imgToPdfConverter.convert([sampleFile], { pageSize: 'a4' }, {
+          onProgress: (p, m) => {},
+          onStatus: (m) => {}
+        });
+
+        if (pdfFromImgResult && pdfFromImgResult.results.length === 1 && pdfFromImgResult.results[0].blob.size > 0 && pdfFromImgResult.results[0].filename.endsWith('.pdf')) {
+          log(`✓ Images converted to PDF successfully (${pdfFromImgResult.results[0].blob.size} bytes, filename: ${pdfFromImgResult.results[0].filename})`, 'pass');
+          window.TEST_RESULTS.passed++;
+        } else {
+          log('✗ Images to PDF conversion failed', 'fail');
+          window.TEST_RESULTS.failed++;
+        }
+
+        // Test 4: Create a synthetic test PDF with text for PDF-to-Word and PDF-to-Excel tests
+        log('\n--- Creating test PDF with text & table for document tests ---', 'info');
+        const pdfDoc = await PDFLib.PDFDocument.create();
+        const font = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+        const page1 = pdfDoc.addPage([600, 400]);
+        page1.drawText('Convertly Document Test Report', { x: 50, y: 350, size: 18, font });
+        page1.drawText('This is a test paragraph demonstrating local client-side extraction.', { x: 50, y: 310, size: 12, font });
+
+        // Draw a simulated table
+        page1.drawText('ID', { x: 50, y: 260, size: 12, font });
+        page1.drawText('Product', { x: 150, y: 260, size: 12, font });
+        page1.drawText('Price', { x: 300, y: 260, size: 12, font });
+
+        page1.drawText('101', { x: 50, y: 230, size: 12, font });
+        page1.drawText('Widget A', { x: 150, y: 230, size: 12, font });
+        page1.drawText('$19.99', { x: 300, y: 230, size: 12, font });
+
+        page1.drawText('102', { x: 50, y: 200, size: 12, font });
+        page1.drawText('Widget B', { x: 150, y: 200, size: 12, font });
+        page1.drawText('$29.99', { x: 300, y: 200, size: 12, font });
+
+        const testPdfBytes = await pdfDoc.save();
+        const testPdfBlob = new Blob([testPdfBytes], { type: 'application/pdf' });
+        const testPdfFile = new File([testPdfBlob], 'test_document.pdf', { type: 'application/pdf' });
+        log(`✓ Synthetic test PDF generated (${testPdfBytes.byteLength} bytes)`, 'pass');
+
+        // Test 5: PDF to Word (.docx)
+        log('\n--- Test: PDF to Word (.docx) ---', 'info');
+        const pdfToWordConverter = window.Convertly.converters['pdf-to-word'];
+        const wordResult = await pdfToWordConverter.convert([testPdfFile], { pages: '' }, {
+          onProgress: (p, m) => {},
+          onStatus: (m) => {}
+        });
+
+        if (wordResult && wordResult.results.length === 1 && wordResult.results[0].blob.size > 0 && wordResult.results[0].filename.endsWith('.docx')) {
+          // Inspect docx contents with JSZip
+          const docxZip = await JSZip.loadAsync(await wordResult.results[0].blob.arrayBuffer());
+          const docXml = await docxZip.file('word/document.xml').async('string');
+          const hasText = docXml.includes('Convertly Document Test Report') && docXml.includes('Widget A');
+          if (hasText) {
+            log(`✓ PDF to Word generated valid .docx with extracted text (${wordResult.results[0].blob.size} bytes)`, 'pass');
+            window.TEST_RESULTS.passed++;
+          } else {
+            log('✗ PDF to Word did not contain expected text', 'fail');
+            window.TEST_RESULTS.failed++;
+          }
+        } else {
+          log('✗ PDF to Word conversion failed', 'fail');
+          window.TEST_RESULTS.failed++;
+        }
+
+        // Test 6: PDF to Excel (.xlsx)
+        log('\n--- Test: PDF to Excel (.xlsx) ---', 'info');
+        const pdfToExcelConverter = window.Convertly.converters['pdf-to-excel'];
+        const excelResult = await pdfToExcelConverter.convert([testPdfFile], { pages: '' }, {
+          onProgress: (p, m) => {},
+          onStatus: (m) => {}
+        });
+
+        if (excelResult && excelResult.results.length === 1 && excelResult.results[0].blob.size > 0 && excelResult.results[0].filename.endsWith('.xlsx')) {
+          // Read with SheetJS to verify structure
+          const wb = XLSX.read(await excelResult.results[0].blob.arrayBuffer(), { type: 'array' });
+          if (wb.SheetNames.length > 0) {
+            log(`✓ PDF to Excel generated valid .xlsx workbook with sheet "${wb.SheetNames[0]}" (${excelResult.results[0].blob.size} bytes)`, 'pass');
+            window.TEST_RESULTS.passed++;
+          } else {
+            log('✗ PDF to Excel output had no worksheets', 'fail');
+            window.TEST_RESULTS.failed++;
+          }
+        } else {
+          log('✗ PDF to Excel conversion failed', 'fail');
+          window.TEST_RESULTS.failed++;
+        }
+
+        // Test 7: PDF to Images
+        log('\n--- Test: PDF to Images (PDF -> PNG) ---', 'info');
+        const pdfToImgConverter = window.Convertly.converters['pdf-to-image'];
+        const pdfPagesResult = await pdfToImgConverter.convert([testPdfFile], { format: 'image/png', dpi: '150', pages: '1' }, {
+          onProgress: (p, m) => {},
+          onStatus: (m) => {}
+        });
+
+        if (pdfPagesResult && pdfPagesResult.results.length >= 1 && pdfPagesResult.results[0].blob.size > 0 && pdfPagesResult.results[0].filename.endsWith('.png')) {
+          log(`✓ PDF to Image rendered page 1 to PNG successfully (${pdfPagesResult.results[0].blob.size} bytes, filename: ${pdfPagesResult.results[0].filename})`, 'pass');
+          window.TEST_RESULTS.passed++;
+        } else {
+          log('✗ PDF to Image conversion failed', 'fail');
+          window.TEST_RESULTS.failed++;
+        }
+
+        // Test 8: PPTX to PDF
+        log('\n--- Test: PPTX to PDF ---', 'info');
+        // Build a minimal valid PPTX file using JSZip
+        const pptxZip = new JSZip();
+        pptxZip.file('[Content_Types].xml',
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>' +
+          '<Override PartName="/ppt/slides/slide1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>' +
+          '</Types>'
+        );
+        pptxZip.file('_rels/.rels',
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>' +
+          '</Relationships>'
+        );
+        pptxZip.file('ppt/_rels/presentation.xml.rels',
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide1.xml"/>' +
+          '</Relationships>'
+        );
+        pptxZip.file('ppt/presentation.xml',
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<p:presentation xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+          '<p:sldSz cx="9144000" cy="6858000"/>' +
+          '<p:sldIdLst>' +
+          '<p:sldId id="256" r:id="rId1"/>' +
+          '</p:sldIdLst>' +
+          '</p:presentation>'
+        );
+        pptxZip.file('ppt/slides/slide1.xml',
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<p:sld xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' +
+          '<p:cSld>' +
+          '<p:spTree>' +
+          '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:grpSpPr/></p:nvGrpSpPr>' +
+          '<p:sp>' +
+          '<p:nvSpPr><p:cNvPr id="2" name="Title 1"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>' +
+          '<p:spPr><a:xfrm><a:off x="914400" y="914400"/><a:ext cx="7315200" cy="1143000"/></a:xfrm></p:spPr>' +
+          '<p:txBody>' +
+          '<a:bodyPr/><a:p><a:r><a:rPr sz="2400" b="1"/><a:t>Convertly Slide Presentation</a:t></a:r></a:p>' +
+          '<a:p><a:r><a:rPr sz="1400"/><a:t>Converted directly in your browser without external servers.</a:t></a:r></a:p>' +
+          '</p:txBody>' +
+          '</p:sp>' +
+          '</p:spTree>' +
+          '</p:cSld>' +
+          '</p:sld>'
+        );
+
+        const pptxBlob = await pptxZip.generateAsync({ type: 'blob' });
+        const pptxFile = new File([pptxBlob], 'test_presentation.pptx', {
+          type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+        });
+
+        const pptxToPdfConverter = window.Convertly.converters['pptx-to-pdf'];
+        const pptxResult = await pptxToPdfConverter.convert([pptxFile], {}, {
+          onProgress: (p, m) => {},
+          onStatus: (m) => {}
+        });
+
+        if (pptxResult && pptxResult.results.length === 1 && pptxResult.results[0].blob.size > 0 && pptxResult.results[0].filename.endsWith('.pdf')) {
+          log(`✓ PPTX to PDF converted slide to PDF successfully (${pptxResult.results[0].blob.size} bytes, filename: ${pptxResult.results[0].filename})`, 'pass');
+          window.TEST_RESULTS.passed++;
+        } else {
+          log('✗ PPTX to PDF conversion failed', 'fail');
+          window.TEST_RESULTS.failed++;
+        }
+
+        // Summary
+        log('\n====================================', 'info');
+        log(`TEST SUITE COMPLETE: ${window.TEST_RESULTS.passed} passed, ${window.TEST_RESULTS.failed} failed`, window.TEST_RESULTS.failed === 0 ? 'pass' : 'fail');
+        log('====================================', 'info');
+        document.getElementById('status').textContent = `Complete: ${window.TEST_RESULTS.passed} passed, ${window.TEST_RESULTS.failed} failed`;
+        window.TESTS_COMPLETED = true;
+
+      } catch (err) {
+        log(`Fatal Test Error: ${err.message}\n${err.stack}`, 'fail');
+        window.TEST_RESULTS.failed++;
+        window.TESTS_COMPLETED = true;
+        document.getElementById('status').textContent = 'Test Suite Failed';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', runAllTests);
+  </script>
+
+
+</body></html>

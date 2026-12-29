@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Convertly — Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <img src="icons/icon48.png" alt="Convertly" class="logo-icon">
+      <h1>Convertly Settings</h1>
+    </header>
+
+    <section class="options-section">
+      <h2>General</h2>
+
+      <div class="option-row">
+        <label for="maxHistory">Max history items</label>
+        <select id="maxHistory">
+          <option value="20">20</option>
+          <option value="50" selected>50</option>
+          <option value="100">100</option>
+          <option value="200">200</option>
+        </select>
+      </div>
+
+      <div class="option-row">
+        <label for="defaultQuality">Default image quality</label>
+        <select id="defaultQuality">
+          <option value="0.95">High (95%)</option>
+          <option value="0.85" selected>Medium (85%)</option>
+          <option value="0.70">Low (70%)</option>
+        </select>
+      </div>
+
+      <div class="option-row">
+        <label for="defaultDPI">Default PDF-to-Image DPI</label>
+        <select id="defaultDPI">
+          <option value="72">72 (Screen)</option>
+          <option value="150" selected>150 (Standard)</option>
+          <option value="300">300 (High Quality)</option>
+        </select>
+      </div>
+
+      <div class="option-row">
+        <label for="showLimitations">
+          <input type="checkbox" id="showLimitations" checked>
+          Show conversion limitation notices
+        </label>
+      </div>
+    </section>
+
+    <section class="options-section">
+      <h2>Data</h2>
+      <div class="option-row">
+        <button id="clearHistory" class="btn btn-secondary">Clear All History</button>
+        <span id="clearStatus" class="status-text"></span>
+      </div>
+    </section>
+
+    <div class="options-footer">
+      <button id="saveBtn" class="btn btn-primary">Save Settings</button>
+      <span id="saveStatus" class="status-text"></span>
+    </div>
+
+    <p class="version-info">Convertly v1.0.0 — All conversions happen locally.</p>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

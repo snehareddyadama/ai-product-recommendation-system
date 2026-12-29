@@ -1,0 +1,116 @@
+product_id,product_name,category,description,price,rating
+1,Apple iPhone 15 Pro,Electronics,Titanium smartphone with A17 Pro chip advanced 48MP triple camera system Super Retina XDR display and USB-C connectivity,999.99,4.8
+2,Samsung Galaxy S24 Ultra,Electronics,Flagship AI smartphone with 200MP camera Snapdragon 8 Gen 3 built-in S-Pen stylus and Dynamic AMOLED 2X display,1199.99,4.7
+3,Google Pixel 8 Pro,Electronics,Google AI smartphone with Tensor G3 chip advanced computational photography Super Actua OLED display and all-day battery,899.00,4.6
+4,OnePlus 12,Electronics,High performance flagship smartphone with Snapdragon 8 Gen 3 Hasselblad 4th gen camera 100W fast charging and 120Hz AMOLED,799.99,4.5
+5,Sony WH-1000XM5 Wireless Headphones,Electronics,Industry leading noise canceling wireless over-ear headphones with 30-hour battery life high-resolution audio and crystal clear calling,348.00,4.8
+6,Bose QuietComfort Ultra Headphones,Electronics,Spatial audio wireless noise cancelling headphones with custom tune technology lightweight comfortable ear cushions and 24-hour battery,379.00,4.7
+7,Apple AirPods Pro (2nd Gen),Electronics,Wireless in-ear noise cancelling earbuds with H2 chip adaptive audio transparency mode and MagSafe USB-C charging case,219.99,4.8
+8,Sennheiser Momentum 4 Wireless,Electronics,Audiophile quality wireless over-ear headphones with 60-hour battery life adaptive noise cancellation and sound personalization,299.95,4.6
+9,Apple MacBook Pro 14 M3,Electronics,Laptop computer with Apple M3 Pro chip Liquid Retina XDR display 18GB unified memory and up to 22 hours battery life,1999.00,4.9
+10,Dell XPS 15 Laptop,Electronics,Premium 15.6 inch laptop with Intel Core i7 32GB RAM NVIDIA GeForce RTX graphics and InfinityEdge OLED touch display,1699.99,4.5
+11,Lenovo ThinkPad X1 Carbon Gen 11,Electronics,Ultrabook business laptop lightweight carbon fiber chassis Intel Core i7 16GB RAM and legendary ergonomic keyboard,1450.00,4.6
+12,ASUS ROG Zephyrus G14 Gaming Laptop,Electronics,Compact gaming laptop with AMD Ryzen 9 processor NVIDIA RTX 4070 14-inch 120Hz ROG Nebula HDR display,1599.99,4.7
+13,Apple Watch Series 9,Electronics,Smartwatch with S9 chip brighter Always-On Retina display double tap gesture ECG tracking and fitness monitoring,389.00,4.7
+14,Samsung Galaxy Watch 6,Electronics,Smartwatch with advanced sleep coaching body composition analysis personalized heart rate zones and sapphire crystal,269.99,4.4
+15,Garmin Fenix 7 Pro Solar,Electronics,Rugged multisport GPS smartwatch with solar charging flashlight topography maps endurance score and heart rate monitoring,799.99,4.8
+16,Fitbit Charge 6 Fitness Tracker,Electronics,Slim health tracker band with built-in GPS 40+ exercise modes daily readiness score and 7-day battery life,139.95,4.2
+17,Sony Alpha A7 IV Mirrorless Camera,Electronics,Full-frame mirrorless digital camera with 33MP Exmor R sensor 4K 60p video BIONZ XR processing and real-time autofocus,2298.00,4.8
+18,Canon EOS R6 Mark II Mirrorless Camera,Electronics,High-speed full-frame hybrid mirrorless camera with 24.2MP CMOS sensor 40fps continuous shooting and 4K 60p video,2399.00,4.7
+19,Fujifilm X-T5 Mirrorless Camera,Electronics,Classic retro mirrorless camera with 40MP APS-C X-Trans CMOS 5 HR sensor 5-axis IBIS and dedicated analog exposure dials,1699.00,4.8
+20,GoPro HERO12 Black Action Camera,Electronics,Waterproof 5.3K HDR action camera with HyperSmooth 6.0 stabilization dual LCD screens and rugged design for sports,349.99,4.4
+21,JBL Flip 6 Portable Bluetooth Speaker,Electronics,Compact waterproof portable wireless speaker with 2-way speaker system deep bass and 12-hour playtime,119.95,4.7
+22,Sonos Move 2 Portable Smart Speaker,Electronics,Premium wireless indoor outdoor smart speaker with stereo sound Bluetooth Wi-Fi AirPlay 2 and 24-hour battery,449.00,4.6
+23,Anker Soundcore Motion Boom Plus,Electronics,Heavy duty outdoor Bluetooth speaker with 80W booming sound titanium drivers IP67 waterproof and powerbank feature,149.99,4.5
+24,Marshall Emberton II Bluetooth Speaker,Electronics,Iconic portable retro speaker with True Stereophonic 360-degree sound 30+ hours of playtime and IP67 dustproof,149.99,4.6
+25,Logitech MX Master 3S Wireless Mouse,Electronics,Ergonomic performance wireless mouse with 8K DPI sensor quiet clicks MagSpeed electromagnetic scrolling and USB-C,99.99,4.8
+26,Keychron Q1 Pro Wireless Mechanical Keyboard,Electronics,Custom 75 percent wireless mechanical keyboard with CNC aluminum body hot-swappable switches and RGB backlighting,199.99,4.7
+27,Razer BlackWidow V4 Pro Mechanical Keyboard,Electronics,Full-sized RGB mechanical gaming keyboard with clicky green switches dedicated macro keys and magnetic wrist rest,229.99,4.5
+28,Dell UltraSharp 27 4K USB-C Hub Monitor,Electronics,Professional 27-inch 4K IPS Black monitor with 98% DCI-P3 color 90W power delivery RJ45 and height adjustable stand,579.99,4.6
+29,LG UltraGear 34 Curved OLED Gaming Monitor,Electronics,Ultrawide 34-inch curved gaming display with 240Hz refresh rate 0.03ms response time and G-SYNC compatibility,899.99,4.7
+30,Kindle Paperwhite (16 GB),Electronics,E-reader with 6.8 inch glare-free display adjustable warm light waterproof design and weeks of battery life,149.99,4.8
+31,Breville Barista Touch Espresso Machine,Home & Kitchen,Automated touch screen espresso coffee machine with integrated grinder micro-foam steam wand and precision temperature control,999.95,4.7
+32,De'Longhi Magnifica S Automatic Coffee Maker,Home & Kitchen,Compact bean-to-cup automatic espresso machine with manual cappuccino milk frother and 15-bar pressure pump,549.95,4.5
+33,Nespresso VertuoPlus Coffee and Espresso Maker,Home & Kitchen,Single-serve capsule coffee maker with Centrifusion brewing technology 40 oz water reservoir and one-touch operation,159.00,4.4
+34,Fellow Ode Gen 2 Conical Burr Coffee Grinder,Home & Kitchen,Precision electric burr coffee grinder for filter and pour-over brewing with 64mm flat burrs and anti-static technology,345.00,4.8
+35,Vitamix 5200 Professional Blender,Home & Kitchen,Heavy duty 64 oz commercial grade countertop blender with variable speed control aircraft grade stainless steel blades,429.95,4.8
+36,Ninja Professional Plus Blender,Home & Kitchen,1400 peak watt countertop smoothie blender with Total Crushing blades and 72 oz pitcher,99.99,4.6
+37,NutriBullet Pro 900 Watt Personal Blender,Home & Kitchen,Compact personal high-speed smoothie maker with nutrient extraction blades and to-go travel cups,89.99,4.4
+38,Cosori Air Fryer Pro LE 5.0-Quart,Home & Kitchen,Digital air fryer with 9-in-1 cooking functions 360 rapid heat circulation dishwasher-safe nonstick basket,99.99,4.6
+39,Ninja Foodi DualZone 2-Basket Air Fryer,Home & Kitchen,8-quart 2-basket independent air fryer with Smart Finish and Match Cook technology for multiple meals,179.99,4.7
+40,Instant Pot Duo 7-in-1 Electric Pressure Cooker,Home & Kitchen,Multi-functional pressure cooker slow cooker rice cooker steamer saute pan food warmer and yogurt maker 6 quart,89.99,4.7
+41,Le Creuset Enameled Cast Iron Round Dutch Oven,Home & Kitchen,5.5 quart heirloom enameled cast iron Dutch oven with tight-fitting lid superior heat retention for slow cooking,419.95,4.9
+42,Lodge Pre-Seasoned Cast Iron Skillet 10.25 Inch,Home & Kitchen,Classic heavy duty cast iron frying pan pre-seasoned with natural vegetable oil for stovetop and oven,19.90,4.7
+43,All-Clad D3 Stainless Steel 10-Piece Cookware Set,Home & Kitchen,Tri-ply stainless steel pots and pans cookware set with responsive aluminum core for even heating,699.99,4.8
+44,Wusthof Classic 8-Inch Chef's Knife,Home & Kitchen,Precision forged German high-carbon stainless steel kitchen knife with ergonomic handle for slicing and chopping,160.00,4.8
+45,Victorinox Fibrox Pro 8-Inch Chef's Knife,Home & Kitchen,Affordable professional culinary carving and chopping knife with non-slip ergonomic Fibrox handle,44.95,4.7
+46,Dyson V15 Detect Cordless Vacuum Cleaner,Home & Kitchen,Powerful intelligent cordless stick vacuum with laser illumination particle size sensor and anti-tangle brush bar,649.99,4.6
+47,Shark NV352 Navigator Lift-Away Upright Vacuum,Home & Kitchen,Upright bagless vacuum with detachable canister HEPA filter and swivel steering for pet hair and carpets,179.99,4.5
+48,iRobot Roomba j7+ Self-Emptying Robot Vacuum,Home & Kitchen,Smart robot vacuum with PrecisionVision obstacle avoidance automatic dirt disposal base and smart mapping,599.00,4.4
+49,Cuisinart 14-Cup Food Processor,Home & Kitchen,Heavy duty kitchen food prep machine with stainless steel slicing disc shredding disc and chopping blade,249.95,4.6
+50,KitchenAid Artisan Series 5-Quart Stand Mixer,Home & Kitchen,Iconic tilt-head electric stand mixer with 10-speed motor stainless steel bowl dough hook flat beater and wire whip,449.99,4.9
+51,OXO Good Grips 10-Piece Airtight Food Storage Container Set,Home & Kitchen,Clear pantry organization canister containers with airtight pop-top silicone seals,112.95,4.7
+52,Zojirushi Neuro Fuzzy Rice Cooker 5.5 Cup,Home & Kitchen,Advanced micro-computerized fuzzy logic rice cooker and warmer with multiple menu settings and keep-warm cycle,234.95,4.8
+53,Brita Hub Instant Countertop Water Filtration System,Home & Kitchen,Electric countertop water filter with long-lasting filter reducing lead chlorine PFOA and microplastics,149.99,4.3
+54,Balmuda The Toaster Steam Oven,Home & Kitchen,Revolutionary compact steam toaster oven with 5 micro-steaming modes for artisanal bread and pastries,299.00,4.6
+55,Hydro Flask 32 oz Wide Mouth Insulated Bottle,Home & Kitchen,Double-wall vacuum insulated stainless steel water flask with leakproof Flex Cap keeps cold 24 hours,44.95,4.8
+56,Nike Air Zoom Pegasus 40 Running Shoes,Fashion & Apparel,Lightweight responsive men's road running shoes with breathable engineered mesh and dual Zoom Air units,129.99,4.6
+57,Brooks Ghost 15 Neutral Running Shoes,Fashion & Apparel,Comfortable daily training running shoes with DNA LOFT v2 cushioning smooth transitions and supportive fit,139.95,4.7
+58,Hoka Clifton 9 Cushion Road Running Shoes,Fashion & Apparel,Ultra-cushioned lightweight marathon running sneakers with responsive foam and rocker geometry,144.95,4.6
+59,Adidas Ultraboost Light Running Shoes,Fashion & Apparel,Energy returning athletic shoes with Boost midsole Primeknit upper and continental rubber outsole,189.99,4.5
+60,On Cloud 5 Lightweight Sneakers,Fashion & Apparel,All-day versatile lifestyle and running sneakers with CloudTec cushioning and speed-lacing system,139.99,4.5
+61,The North Face McMurdo Down Parka,Fashion & Apparel,Heavyweight winter down parka with 600-fill recycled down DryVent waterproof shell and faux-fur hood,399.95,4.7
+62,Patagonia Nano Puff Insulated Jacket,Fashion & Apparel,Packable windproof water-resistant lightweight outdoor jacket with 60g PrimaLoft Gold Eco insulation,239.00,4.8
+63,Columbia Watertight II Rain Jacket,Fashion & Apparel,Breathable waterproof outdoor rain shell jacket with Omni-Tech seam-sealed fabric and packable design,74.99,4.4
+64,Arc'teryx Atom LT Hoody,Fashion & Apparel,Versatile synthetic insulated midlayer jacket with Coreloft compact insulation and stretch fleece side panels,299.00,4.8
+65,Levi's 501 Original Fit Jeans,Fashion & Apparel,Classic straight-leg blue denim jeans with signature button fly durable 100% cotton construction,79.50,4.5
+66,Lululemon Align High-Rise Pant 25-Inch,Fashion & Apparel,Buttery-soft weightless yoga leggings made with Nulu fabric for low-impact workouts and everyday comfort,98.00,4.7
+67,Gymshark Vital Seamless 2.0 Leggings,Fashion & Apparel,High-waisted compression athletic gym tights with sweat-wicking breathable seamless knit fabric,54.00,4.4
+68,Under Armour Tech 2.0 Short-Sleeve T-Shirt,Fashion & Apparel,Quick-drying ultra-soft athletic workout training gym shirt with anti-odor moisture transport technology,25.00,4.5
+69,Champion Reverse Weave Fleece Hoodie,Fashion & Apparel,Heavyweight classic pullover hooded sweatshirt with durable ribbed side panels and fleece lining,65.00,4.6
+70,Ray-Ban Classic Aviator Sunglasses RB3025,Fashion & Apparel,Timeless metal frame teardrop aviator sunglasses with crystal green G-15 UV protection lenses,179.00,4.7
+71,Seiko 5 Sports Automatic Watch,Fashion & Apparel,Automatic mechanical stainless steel wristwatch with day-date display 100m water resistance and exhibition caseback,295.00,4.6
+72,Tissot PRX 40mm Powermatic 80 Watch,Fashion & Apparel,Swiss automatic luxury sports watch with 80-hour power reserve integrated stainless steel bracelet and waffle dial,725.00,4.8
+73,Fossil Grant Chronograph Leather Watch,Fashion & Apparel,Vintage inspired quartz chronograph watch with genuine brown leather strap and roman numeral dial,119.00,4.3
+74,Herschel Little America Classic Backpack,Fashion & Apparel,Mountaineering style everyday laptop backpack with padded fleece-lined sleeve and magnetic strap closures,109.99,4.6
+75,Peak Design Everyday Backpack 20L V2,Fashion & Apparel,Weatherproof camera and tech backpack with customizable FlexFold dividers MagLatch hardware and dual side access,279.95,4.8
+76,Manduka PRO Yoga Mat 6mm,Fitness & Outdoors,Ultra-dense thick professional yoga mat with non-slip grip cushioned joint protection and lifetime guarantee,138.00,4.8
+77,Liforme Original Non-Slip Yoga Mat,Fitness & Outdoors,Eco-friendly warrior-grip alignment yoga exercise mat made from natural rubber with guide lines,149.95,4.7
+78,Bowflex SelectTech 552 Adjustable Dumbbells,Fitness & Outdoors,Space-saving adjustable strength training dumbbells ranging from 5 to 52.5 lbs with selector dial,429.00,4.7
+79,Iron Gym Total Upper Body Workout Bar,Fitness & Outdoors,Doorway pull-up and chin-up bar for home gym upper body exercise push-ups and sit-ups,29.99,4.3
+80,Theragun Prime Percussive Therapy Massager,Fitness & Outdoors,Deep tissue muscle percussive massage gun for pain relief workout recovery with quiet motor and 5 attachments,299.00,4.6
+81,Hyperice Hypervolt 2 Massage Gun,Fitness & Outdoors,Quiet handheld percussion massage device with 3 speeds targeted muscle tension relief and Bluetooth connectivity,199.00,4.5
+82,Spri Resistance Band Exercise Set,Fitness & Outdoors,Rubber resistance tube bands set with padded foam handles door anchor and carry bag for home fitness,24.99,4.3
+83,Coleman Sundome 4-Person Camping Tent,Fitness & Outdoors,Weatherproof dome tent with WeatherTec system tub floor large windows and 10-minute easy setup,89.99,4.5
+84,Black Diamond Spot 400 Headlamp,Fitness & Outdoors,Bright 400 lumen waterproof outdoor hiking running camping headlamp with red night vision,49.95,4.6
+85,Osprey Atmos AG 65 Backpacking Pack,Fitness & Outdoors,Heavy-duty multi-day hiking backpack with Anti-Gravity suspension mesh backpanel and adjustable hipbelt,339.95,4.8
+86,Stanley Quencher H2.0 FlowState Tumbler 40 oz,Fitness & Outdoors,Insulated stainless steel travel tumbler mug with 3-position lid comfort grip handle and straw,45.00,4.5
+87,Yeti Tundra 45 Cooler,Fitness & Outdoors,Rotomolded rugged heavy-duty outdoor ice chest cooler with PermaFrost insulation and BearFoot non-slip feet,325.00,4.8
+88,Schwinn IC4 Indoor Cycling Exercise Bike,Fitness & Outdoors,Stationary magnetic resistance spin bike with 40-lb flywheel Bluetooth connectivity and LCD console,799.99,4.6
+89,Concept2 RowErg Indoor Rowing Machine,Fitness & Outdoors,Commercial grade air resistance rowing machine with PM5 performance monitor and foldable aluminum frame,990.00,4.9
+90,Garmin Edge 540 Cycling Computer,Fitness & Outdoors,Compact GPS bike computer with targeted adaptive coaching multi-band GNSS and climb tracking,349.99,4.6
+91,CeraVe Hydrating Facial Cleanser,Beauty & Personal Care,Gentle non-foaming face wash with ceramides and hyaluronic acid for normal to dry sensitive skin,15.99,4.7
+92,La Roche-Posay Anthelios 60 Sunscreen,Beauty & Personal Care,Broad spectrum SPF 60 face sunscreen lotion with lightweight oxybenzone-free matte finish,24.99,4.6
+93,The Ordinary Niacinamide 10% + Zinc 1%,Beauty & Personal Care,High-strength facial serum targeting skin blemishes sebum production and enlarged pores,6.50,4.4
+94,Paula's Choice 2% BHA Liquid Exfoliant,Beauty & Personal Care,Salicylic acid leave-on facial exfoliant to clear pores smooth wrinkles and even skin tone,34.00,4.7
+95,Dyson Supersonic Hair Dryer,Beauty & Personal Care,High-speed intelligent heat control hair dryer preventing extreme heat damage with 5 styling magnetic attachments,429.99,4.7
+96,Revlon One-Step Hair Dryer and Volumizer Plus,Beauty & Personal Care,Ceramic oval hot air brush styler for smooth salon blowouts with reduced frizz,39.99,4.5
+97,Philips Sonicare DiamondClean 9000 Toothbrush,Beauty & Personal Care,Rechargeable electric toothbrush with 4 brushing modes smart pressure sensor and travel charging case,199.95,4.6
+98,Oral-B iO Series 9 Electric Toothbrush,Beauty & Personal Care,Smart magnetic drive electric toothbrush with AI tracking 3D teeth recognition and interactive color display,249.99,4.5
+99,Braun Series 9 Pro Electric Foil Shaver,Beauty & Personal Care,Men's premium wet and dry electric razor with ProLift trimmer sonic vibration and SmartCare cleaning center,329.99,4.7
+100,Chanel Bleu de Chanel Eau de Parfum,Beauty & Personal Care,Woody aromatic luxury men's fragrance with notes of fresh citrus cedar sandalwood and amber,145.00,4.8
+101,Dior Sauvage Eau de Toilette,Beauty & Personal Care,Radiant masculine cologne with spicy bergamot amberwood and smoky vanilla accord,125.00,4.7
+102,Tom Ford Tobacco Vanille Eau de Parfum,Beauty & Personal Care,Opulent warm sweet and spicy unisex niche fragrance with tobacco leaf and tonka bean,295.00,4.8
+103,Le Labo Santal 33 Eau de Parfum,Beauty & Personal Care,Cult favorite unisex perfume with smoky wood leather cardamom iris and violet notes,230.00,4.7
+104,Atomic Habits by James Clear,Books & Stationery,Bestselling self-improvement book offering practical strategies to form good habits break bad ones and master tiny changes,16.20,4.8
+105,Deep Work by Cal Newport,Books & Stationery,Productivity guide book for focused success in a distracted world emphasizing deep concentration and eliminating trivia,18.99,4.7
+106,Designing Data-Intensive Applications by Martin Kleppmann,Books & Stationery,Comprehensive software engineering book exploring distributed systems databases storage engines and data pipelines,44.99,4.9
+107,Python Crash Course 3rd Edition by Eric Matthes,Books & Stationery,Hands-on project-based introduction to programming in Python data analysis and web application development,31.49,4.8
+108,Hands-On Machine Learning with Scikit-Learn Keras and TensorFlow by Aurelien Geron,Books & Stationery,Practical textbook on machine learning deep learning neural networks and predictive modeling techniques,54.99,4.8
+109,Moleskine Classic Hardcover Ruled Notebook,Books & Stationery,Durable thread-bound journal notebook with rounded corners ribbon bookmark expandable inner pocket and acid-free paper,22.95,4.6
+110,Leuchtturm1917 Medium A5 Dotted Journal,Books & Stationery,Popular bullet journal notebook with numbered pages table of contents gusseted pocket and ink-proof paper,25.50,4.7
+111,Lamy Safari Fountain Pen Charcoal Medium Nib,Books & Stationery,Classic ergonomic beginner fountain pen made of sturdy ABS plastic with flexible chrome clip and smooth steel nib,24.00,4.6
+112,BenQ ScreenBar LED Monitor Light Bar,Books & Stationery,Auto-dimming desk lamp with screen glare-free optical design adjustable color temperature and USB power,109.00,4.8
+113,Grovemade Walnut Desk Pad and Organizer,Books & Stationery,Premium natural wool felt and walnut wooden desk mat with pencil tray for modern workspace aesthetics,140.00,4.7
+114,Anker 737 Power Bank (PowerCore 24K),Electronics,High-capacity 24000mAh portable charger with 140W fast charging smart digital display for laptops phones and tablets,149.99,4.7
+115,DJI Mini 4 Pro Drone with Fly More Combo,Electronics,Lightweight foldable mini 4K HDR camera drone with omnidirectional obstacle sensing and 34-minute flight time,1099.00,4.8
