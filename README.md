@@ -27,7 +27,7 @@ An end-to-end, beginner-friendly e-commerce product recommendation system built 
 7. [Actual Evaluation Results](#-actual-evaluation-results)
 8. [Streamlit UI Views & Screenshots Guide](#-streamlit-ui-views--screenshots-guide)
 9. [Limitations & Future Scope](#-limitations--future-scope)
-10. [Truthful Resume Bullet Points](#-truthful-resume-bullet-points)
+
 
 ---
 
